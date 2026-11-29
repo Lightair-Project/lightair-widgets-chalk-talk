@@ -1,0 +1,100 @@
+{
+ "title": {
+  "type": "text",
+  "label": "Title",
+  "value": "Questions",
+  "group": "Queue"
+ },
+ "command": {
+  "type": "text",
+  "label": "Chat command",
+  "value": "!q",
+  "group": "Queue"
+ },
+ "nowLabel": {
+  "type": "text",
+  "label": "Current label",
+  "value": "Answering now",
+  "group": "Queue"
+ },
+ "nextLabel": {
+  "type": "text",
+  "label": "Second label",
+  "value": "Next",
+  "group": "Queue"
+ },
+ "thenLabel": {
+  "type": "text",
+  "label": "Third label",
+  "value": "Then",
+  "group": "Queue"
+ },
+ "waitingWord": {
+  "type": "text",
+  "label": "Waiting word",
+  "value": "waiting",
+  "group": "Queue"
+ },
+ "emptyText": {
+  "type": "text",
+  "label": "When empty",
+  "value": "Ask a question with !q in chat",
+  "group": "Queue"
+ },
+ "onePerViewer": {
+  "type": "checkbox",
+  "label": "One question per viewer",
+  "value": true,
+  "group": "Queue"
+ },
+ "next": {
+  "type": "button",
+  "label": "Next question",
+  "group": "Queue"
+ },
+ "clear": {
+  "type": "button",
+  "label": "Clear queue",
+  "group": "Queue"
+ },
+ "board": {
+  "type": "dropdown",
+  "label": "Board",
+  "value": "chalk",
+  "options": {
+   "chalk": "Chalkboard",
+   "whiteboard": "Whiteboard"
+  },
+  "group": "Look"
+ },
+ "accent": {
+  "type": "colorpicker",
+  "label": "Accent",
+  "value": "#F2D675",
+  "group": "Look"
+ },
+ "plateOpacity": {
+  "type": "slider",
+  "label": "Plate opacity",
+  "value": 96,
+  "min": 30,
+  "max": 100,
+  "step": 2,
+  "group": "Look"
+ },
+ "textSize": {
+  "type": "slider",
+  "label": "Text size",
+  "value": 100,
+  "min": 80,
+  "max": 140,
+  "step": 5,
+  "group": "Look"
+ },
+ "reduceMotion": {
+  "type": "checkbox",
+  "label": "Reduce motion",
+  "value": false,
+  "group": "Look"
+ }
+}

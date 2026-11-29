@@ -1,0 +1,96 @@
+{
+ "label": {
+  "type": "text",
+  "label": "Header label",
+  "value": "Quiz",
+  "group": "Quiz"
+ },
+ "questions": {
+  "type": "textfield",
+  "label": "Questions (blank line between; * marks right answer)",
+  "value": "What is 1/2 + 1/4?\n1/6\n2/6\n*3/4\n2/4\n\nWhich gas do plants absorb most?\nOxygen\n*Carbon dioxide\nNitrogen\nHelium\n\nWhich planet has the most moons?\nMars\n*Saturn\nVenus\nMercury\n\nHow many sides does a hexagon have?\n5\n*6\n7\n8\n\nWhat is the boiling point of water at sea level?\n90 °C\n*100 °C\n110 °C\n120 °C\n\nWhich ocean is the largest?\nAtlantic\nIndian\n*Pacific\nArctic\n\nWhat is 7 × 8?\n54\n*56\n58\n64\n\nWhich blood cells carry oxygen?\n*Red blood cells\nWhite blood cells\nPlatelets\nPlasma",
+  "group": "Quiz"
+ },
+ "seconds": {
+  "type": "number",
+  "label": "Seconds per question (0: manual)",
+  "value": 30,
+  "min": 0,
+  "max": 300,
+  "group": "Quiz"
+ },
+ "points": {
+  "type": "number",
+  "label": "Points for a right answer",
+  "value": 10,
+  "min": 0,
+  "max": 1000,
+  "group": "Quiz"
+ },
+ "hint": {
+  "type": "text",
+  "label": "Footer prompt",
+  "value": "Type A, B, C or D in chat",
+  "group": "Quiz"
+ },
+ "start": {
+  "type": "button",
+  "label": "Start / reopen round",
+  "group": "Quiz"
+ },
+ "reveal": {
+  "type": "button",
+  "label": "Reveal answer & award points",
+  "group": "Quiz"
+ },
+ "next": {
+  "type": "button",
+  "label": "Next question",
+  "group": "Quiz"
+ },
+ "prev": {
+  "type": "button",
+  "label": "Previous question",
+  "group": "Quiz"
+ },
+ "board": {
+  "type": "dropdown",
+  "label": "Board",
+  "value": "chalk",
+  "options": {
+   "chalk": "Chalkboard",
+   "whiteboard": "Whiteboard"
+  },
+  "group": "Look"
+ },
+ "accent": {
+  "type": "colorpicker",
+  "label": "Accent",
+  "value": "#F2D675",
+  "group": "Look"
+ },
+ "plateOpacity": {
+  "type": "slider",
+  "label": "Plate opacity",
+  "value": 96,
+  "min": 30,
+  "max": 100,
+  "step": 2,
+  "group": "Look"
+ },
+ "textSize": {
+  "type": "slider",
+  "label": "Text size",
+  "value": 100,
+  "min": 80,
+  "max": 140,
+  "step": 5,
+  "group": "Look"
+ },
+ "reduceMotion": {
+  "type": "checkbox",
+  "label": "Reduce motion",
+  "value": false,
+  "group": "Look"
+ }
+}

@@ -1,0 +1,143 @@
+@font-face{font-family:'Caveat Brush';src:url(fonts/caveat-brush-400-latin.woff) format('woff');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:'Patrick Hand';src:url(fonts/patrick-hand-400-latin.woff) format('woff');font-weight:400;font-style:normal;font-display:block}
+/* The packs' shared base, put in front of every widget's own style.css when a pack is built. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img.emote { display: inline-block; vertical-align: middle; }
+/* Reduce motion (the widget's setting, or the computer's): entrances become short fades, and
+   nothing loops. A widget's own CSS can refine this under .reduce-motion. */
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 160ms !important;
+}
+
+/* Chalk Talk: chalkboard & whiteboard plates, Caveat Brush headings, Patrick Hand body. */
+.w {
+  font-family: 'Patrick Hand', system-ui, sans-serif;
+  color: var(--ink);
+}
+.hd {
+  font-family: 'Caveat Brush', 'Patrick Hand', cursive;
+  font-weight: 400;
+  line-height: 1;
+}
+.bd {
+  position: relative;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 18% 24%, var(--dust), transparent 55%),
+    radial-gradient(ellipse at 84% 82%, var(--dust), transparent 50%);
+  border: 6px solid var(--fr);
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .35);
+}
+.cb {
+  background-color: var(--bg);
+  border: 3px solid var(--fr);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .3);
+}
+.ic {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.ul {
+  display: block;
+  width: 100%;
+  height: 10px;
+  flex: none;
+}
+.sb { color: var(--sub); }
+.ell {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Entrance: panel drops 14px & fades in (260ms); hand-drawn underline draws L->R (420ms). */
+@keyframes ct-drop {
+  from { opacity: 0; transform: translateY(-14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ct-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ct-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.bd.enter {
+  animation: ct-drop 260ms ease-out both;
+}
+.bd.enter .ul path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: ct-draw 420ms ease-out 180ms both;
+}
+.reduce-motion .bd.enter {
+  animation: ct-fade 150ms ease-out both !important;
+}
+.reduce-motion .bd.enter .ul path {
+  animation: none !important;
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+}
+
+.board {
+  width: 500px;
+  height: 160px;
+  padding: 14px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.title {
+  font-size: calc(34px * var(--fs));
+  color: var(--a1);
+  min-width: 0;
+}
+.unit {
+  font-size: calc(22px * var(--fs));
+  flex: none;
+}
+.time {
+  font-size: calc(70px * var(--fs));
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+}
+.time.done {
+  font-size: calc(46px * var(--fs));
+}
+.track {
+  height: 10px;
+  flex: none;
+  border-radius: 99px;
+  background: var(--soft);
+  overflow: hidden;
+}
+.fill {
+  height: 100%;
+  width: 100%;
+  background: var(--a1);
+  border-radius: 99px;
+  transition: width 300ms linear;
+}
+.reduce-motion .fill {
+  transition: none !important;
+}
